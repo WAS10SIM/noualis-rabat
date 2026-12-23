@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 import bubbleGold from "./assets/bubble-gold";
+import collierAmazonia from "./assets/collier-amazonia";
+import collierLarmesEtoiles from "./assets/collier-larmes-etoiles";
+import collierOnyxMajeste from "./assets/collier-onyx-majeste";
+import chokerOnyxNoir from "./assets/choker-onyx-noir";
+import djellabaSoussdi from "./assets/djellaba-soussdi";
+import kimonoTrace from "./assets/kimono-trace-heritage";
+import sautoirSahara from "./assets/sautoir-sahara";
 import bubbleSilver from "./assets/bubble-silver";
 import chokerSultana from "./assets/choker-sultana";
 import coeurAndalous from "./assets/coeur-andalous";
@@ -41,16 +48,16 @@ type Piece = {
 };
 
 /* 11 pièces récentes, dans l'ordre de la maison.
-   Images provisoires (anciens assets) : 03, 04, 05, 06 et 08. */
+   Photos réelles ÏRTHY / maison, identiques à la version espace. */
 const PIECES: Piece[] = [
   { id: "souiri-blanc", name: "Collier Perles Souiri — Blanc", category: "Colliers", detail: "Perles blanches et pendentif ajouré façon dentelle d'or, porté près du cou.", img: souiriBlanc, alt: "Collier de perles blanches Souiri avec pendentif ajouré" },
   { id: "souiri-rose", name: "Collier Perles Souiri — Rose", category: "Colliers", detail: "Perles rosées et dentelle d'or, une lumière douce qui adoucit l'allure.", img: souiriRose, alt: "Collier de perles roses Souiri avec pendentif doré ajouré" },
-  { id: "larmes-etoiles", name: "Collier Larmes d'étoiles", category: "Colliers", detail: "Une pluie d'éclats lumineux qui dessine le décolleté en douceur.", img: coeurAndalous, alt: "Collier Larmes d'étoiles Nouali's" },
-  { id: "choker-onyx-noir", name: "Choker Onyx Noir Impérial", category: "Colliers", detail: "Onyx noir en rangs serrés, présence nette et impériale près du cou.", img: chokerSultana, alt: "Choker Onyx Noir Impérial Nouali's porté" },
-  { id: "onyx-majeste", name: "Collier Onyx Majesté", category: "Colliers", detail: "Onyx profond et éclat doré, une pièce qui tient toute l'allure.", img: maharani, alt: "Collier Onyx Majesté Nouali's porté" },
-  { id: "amazonia", name: "Collier Amazonia", category: "Colliers", detail: "Inspiration végétale et pierres aux tons profonds, jungle précieuse.", img: sautoirOasisFlat, alt: "Collier Amazonia Nouali's" },
+  { id: "larmes-etoiles", name: "Collier Larmes d'étoiles", category: "Colliers", detail: "Une pluie d'éclats lumineux qui dessine le décolleté en douceur.", img: collierLarmesEtoiles, alt: "Collier Larmes d'étoiles Nouali's" },
+  { id: "choker-onyx-noir", name: "Choker Onyx Noir Impérial", category: "Colliers", detail: "Onyx noir en rangs serrés, présence nette et impériale près du cou.", img: chokerOnyxNoir, alt: "Choker Onyx Noir Impérial Nouali's porté" },
+  { id: "onyx-majeste", name: "Collier Onyx Majesté", category: "Colliers", detail: "Onyx profond et éclat doré, une pièce qui tient toute l'allure.", img: collierOnyxMajeste, alt: "Collier Onyx Majesté Nouali's porté" },
+  { id: "amazonia", name: "Collier Amazonia", category: "Colliers", detail: "Inspiration végétale et pierres aux tons profonds, jungle précieuse.", img: collierAmazonia, alt: "Collier Amazonia Nouali's" },
   { id: "sautoir-oasis", name: "Sautoir Oasis — Jaspe & Turquoise", category: "Sautoirs", detail: "Pierres naturelles et long pompon doré, la couleur en mouvement.", img: sautoirOasis, alt: "Sautoir Oasis en jaspe et turquoise avec pompon doré porté" },
-  { id: "sautoir-sahara", name: "Sautoir Sahara — Jaspe paysage", category: "Sautoirs", detail: "Jaspe paysage aux nuances de sable, tombé fluide et pompon.", img: bubbleGold, alt: "Sautoir Sahara en jaspe paysage Nouali's" },
+  { id: "sautoir-sahara", name: "Sautoir Sahara — Jaspe paysage", category: "Sautoirs", detail: "Jaspe paysage aux nuances de sable, tombé fluide et pompon.", img: sautoirSahara, alt: "Sautoir Sahara en jaspe paysage Nouali's" },
   { id: "sautoir-sultana", name: "Sautoir Sultana — Sodalite", category: "Sautoirs", detail: "Bleu impérial, hématite et pompon de soie nuit, sur tailleur crème.", img: sautoirSultana, alt: "Sautoir Sultana sodalite bleu avec pompon de soie porté" },
   { id: "bubble-argent", name: "Manchette & bague Bubble — Argent", category: "Manchette & bague", detail: "Sphères argentées sculpturales, manchette et bague portées en duo.", img: bubbleSilver, alt: "Manchette et bague Bubble argentées portées en duo" },
   { id: "orion-perle-grise", name: "Boucles Orion — Perle grise", category: "Boucles", detail: "Ovale pavé et perle grise en goutte, éclat délicat à l'oreille.", img: orionPerle, alt: "Boucle d'oreille Orion, ovale pavé et perle grise, portée" },
@@ -75,8 +82,8 @@ const UNIVERS: {
   { name: "Sautoirs", sub: "3 pièces récentes", img: sautoirOasis, alt: "Sautoir Oasis jaspe et turquoise", filter: "Sautoirs" },
   { name: "Manchette & bague", sub: "1 pièce récente", img: bubbleSilver, alt: "Manchette et bague Bubble argent", filter: "Manchette & bague" },
   { name: "Boucles", sub: "1 pièce récente", img: orionPerle, alt: "Boucles Orion perle grise", filter: "Boucles" },
-  { name: "Kimono", sub: "STYLISME", img: orionBox, alt: "Univers Kimono Nouali's" },
-  { name: "Djellaba", sub: "STYLISME", img: bubbleGold, alt: "Univers Djellaba Nouali's" },
+  { name: "Kimono", sub: "STYLISME", img: kimonoTrace, alt: "Kimono Trace Héritage Nouali's" },
+  { name: "Djellaba", sub: "STYLISME", img: djellabaSoussdi, alt: "Djellaba Soussdi noire Nouali's" },
 ];
 
 const OCCASIONS = ["Pour moi", "Un cadeau", "Une cérémonie", "Essayage au showroom"] as const;
@@ -983,10 +990,17 @@ export function App() {
                 DEMANDER UN ESSAYAGE
               </button>
             </div>
-            <div className="reveal reveal-d1">
-              <img src={sautoirOasisFlat} alt="Collier Amazonia Nouali's, pierres et pompon doré" loading="lazy"
-                className="mx-auto aspect-[3/4] w-[min(80vw,360px)] rounded-t-[999px] rounded-b-[28px] border border-[#c9a45c]/40 object-cover" />
-              <p className="mt-3 text-center text-[11px] tracking-[0.3em] text-[var(--bg)]/50">COLLIER AMAZONIA</p>
+            <div className="reveal reveal-d1 grid grid-cols-2 gap-4">
+              <figure>
+                <img src={kimonoTrace} alt="Kimono Trace Héritage Nouali's" loading="lazy"
+                  className="aspect-[3/4] w-full rounded-t-[999px] rounded-b-[28px] border border-[#c9a45c]/40 object-cover" />
+                <figcaption className="mt-3 text-center text-[11px] tracking-[0.3em] text-[var(--bg)]/50">KIMONO TRACE HÉRITAGE</figcaption>
+              </figure>
+              <figure className="mt-8">
+                <img src={djellabaSoussdi} alt="Djellaba Soussdi noire Nouali's" loading="lazy"
+                  className="aspect-[3/4] w-full rounded-t-[999px] rounded-b-[28px] border border-[#c9a45c]/40 object-cover" />
+                <figcaption className="mt-3 text-center text-[11px] tracking-[0.3em] text-[var(--bg)]/50">DJELLABA SOUSSDI</figcaption>
+              </figure>
             </div>
           </div>
           <div className="reveal mt-14 grid gap-8 border-t border-white/10 pt-10 text-center sm:grid-cols-3">
