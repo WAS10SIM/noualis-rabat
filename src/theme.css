@@ -34,7 +34,24 @@
 }
 
 html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; max-width: 100%; }
 body { font-family: "Jost", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+img, iframe { max-width: 100%; }
+
+.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Story player : progression 4,5 s + Ken Burns lent.
+   La pause (maintien) fige les deux via animation-play-state,
+   la reprise continue sur le temps restant. */
+@keyframes story-fill { from { width: 0%; } to { width: 100%; } }
+.story-progress { width: 0%; animation: story-fill 4.5s linear forwards; }
+
+@keyframes story-kenburns {
+  from { transform: scale(1.02) translateY(0); }
+  to { transform: scale(1.14) translateY(-1.6%); }
+}
+.story-kenburns { animation: story-kenburns 5.2s ease-out forwards; will-change: transform; }
 .font-serif-d { font-family: "Cormorant Garamond", Georgia, serif; }
 
 /* Reveal on scroll — transform/opacity only */
@@ -66,6 +83,7 @@ body { font-family: "Jost", system-ui, sans-serif; background: var(--bg); color:
   html { scroll-behavior: auto; }
   .reveal, .hero-line, .arch-in, .fade-swap { animation: none; transition: none; opacity: 1; transform: none; }
   .spin-slow, .spin-slower, .marquee-track { animation: none; }
+  .story-progress, .story-kenburns { animation: none; }
   .piece-img { transition: none; }
 }
 
